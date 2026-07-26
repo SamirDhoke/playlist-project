@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playlist Project</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>🎧 My Favorite Songs</h1>
+        <div id="user-badge" class="user-badge hidden">
+          Signed in as <strong id="current-username"></strong>
+          <button id="switch-user-btn" type="button">Switch user</button>
+        </div>
+      </header>
+
+      <section id="login-view" class="card">
+        <h2>Enter a username</h2>
+        <p class="muted">
+          Pick any username. If it's new, an account is created for you. If it
+          already exists, you'll go straight to your playlist.
+        </p>
+        <form id="login-form">
+          <input
+            id="username-input"
+            type="text"
+            placeholder="e.g. samir"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Continue</button>
+        </form>
+        <p id="login-error" class="error hidden"></p>
+      </section>
+
+      <section id="playlist-view" class="card hidden">
+        <h2>Add a song to your playlist</h2>
+        <form id="song-form">
+          <input id="song-title" type="text" placeholder="Song name" required />
+          <input id="song-artist" type="text" placeholder="Artist" required />
+          <input
+            id="song-link"
+            type="url"
+            placeholder="Spotify / YouTube / streaming link"
+            required
+          />
+          <textarea
+            id="song-description"
+            placeholder="Why is this your favorite? (optional)"
+            rows="3"
+          ></textarea>
+          <button type="submit">Add song</button>
+        </form>
+        <p id="song-error" class="error hidden"></p>
+
+        <h2>Your playlist</h2>
+        <ul id="song-list" class="song-list"></ul>
+        <p id="empty-state" class="muted hidden">
+          No songs yet — add your first favorite above.
+        </p>
+      </section>
+
+      <section id="all-playlists" class="card">
+        <h2>Browse everyone's playlists</h2>
+        <div id="all-playlists-list" class="all-playlists"></div>
+        <p id="all-playlists-empty" class="muted hidden">
+          No playlists yet — be the first to add one!
+        </p>
+      </section>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
